@@ -1,0 +1,22 @@
+{
+  "title": "coverage-audit: group coverage of conformal routing in automated scoring",
+  "upload_type": "software",
+  "description": "Python package that audits split conformal routing in hybrid (human and automated) scoring. For each group it reports coverage, automation rate and prediction-set size under pooled and group-conditional (Mondrian) calibration, averaged over repeated calibration/test splits. Companion software to Xiao, Xue and Cheng, Enhancing Routing Fairness in Hybrid Scoring With Group-Conditional Coverage.",
+  "creators": [
+    {
+      "name": "Xiao, Xingyao",
+      "orcid": "0000-0001-8430-0438",
+      "affiliation": "Australian Council for Educational Research"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["conformal prediction", "automated scoring", "fairness", "educational measurement", "Mondrian conformal prediction", "Python"],
+  "related_identifiers": [
+    {
+      "identifier": "10.35542/osf.io/25nwj_v1",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    }
+  ]
+}

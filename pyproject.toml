@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "coverage-audit"
-version = "0.1.0"
+version = "0.1.1"
 description = "Audit group-conditional coverage of conformal routing in automated scoring."
 readme = "README.md"
 license = "MIT"
