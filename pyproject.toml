@@ -1,19 +1,31 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "coverage-audit"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Audit group-conditional coverage of conformal routing in automated scoring."
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{name = "Xingyao Xiao"}]
 requires-python = ">=3.9"
+keywords = ["conformal prediction", "automated scoring", "fairness", "educational measurement", "Mondrian"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Operating System :: OS Independent",
+]
 dependencies = ["numpy>=1.22", "pandas>=1.4"]
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.5"]
+
+[project.urls]
+Homepage = "https://github.com/DoriaXiao/coverage-audit"
+Paper = "https://doi.org/10.35542/osf.io/25nwj_v1"
 
 [project.scripts]
 coverage-audit = "coverage_audit.cli:main"

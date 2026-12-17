@@ -16,7 +16,7 @@ these probabilities will do: a fine-tuned classifier, the score-token probabilit
 of a local language model, or log-probabilities from an API. The package does not
 score responses itself.
 
-![Coverage by grade under pooled and group-conditional calibration](docs/coverage_by_group.png)
+![Coverage by grade under pooled and group-conditional calibration](https://raw.githubusercontent.com/DoriaXiao/coverage-audit/main/docs/coverage_by_group.png)
 
 The figure comes from simulated data (`examples/make_readme_figure.py`). The
 simulated engine is equally accurate in every grade but more confident in some.
@@ -25,14 +25,12 @@ threshold per grade, every grade is close to 80%.
 
 ## Install
 
-The package is not on PyPI yet. Install it from a clone:
-
 ```bash
-pip install -e .
+pip install coverage-audit            # core
+pip install "coverage-audit[plot]"    # with the figure (matplotlib)
 ```
 
-It needs Python 3.9 or later, NumPy and pandas. The figure also needs
-matplotlib: `pip install -e ".[plot]"`.
+It needs Python 3.9 or later, NumPy and pandas.
 
 ## Use
 
