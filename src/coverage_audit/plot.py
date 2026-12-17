@@ -55,8 +55,10 @@ def plot_coverage(report, grouping=None, ax=None, title=None, note=None):
     ax.tick_params(axis="y", length=0)
     ax.xaxis.set_major_locator(plt.MultipleLocator(0.05))
     ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
-    ax.grid(axis="x", color=GRID, lw=0.8)
-    ax.set_axisbelow(True)
+    fig.canvas.draw()
+    for t in ax.get_xticks():                 # gridlines, except where the promised line sits
+        if abs(t - report.nominal) > 1e-9:
+            ax.axvline(t, color=GRID, lw=0.8, zorder=0)
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
     ax.spines["bottom"].set_color(AXIS)
