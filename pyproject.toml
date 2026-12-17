@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{name = "Xingyao Xiao"}]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 keywords = ["conformal prediction", "automated scoring", "fairness", "educational measurement", "Mondrian"]
 classifiers = [
     "Programming Language :: Python :: 3",

@@ -30,7 +30,7 @@ pip install coverage-audit            # core
 pip install "coverage-audit[plot]"    # with the figure (matplotlib)
 ```
 
-It needs Python 3.9 or later, NumPy and pandas.
+It needs Python 3.10 or later, NumPy and pandas.
 
 ## Use
 
