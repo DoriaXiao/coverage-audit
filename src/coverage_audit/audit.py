@@ -132,7 +132,8 @@ def audit(probs, y, groups, alpha: float = 0.2, n_splits: int = 20, score: str =
             if n_cal < need:
                 notes.append(f"{gcol} = {label}: about {n_cal} calibration responses per split, fewer than "
                              f"the {need} needed for an exact {1-alpha:.0%} guarantee; its group-conditional "
-                             f"sets fall back to the widest threshold.")
+                             f"threshold is the largest calibration score, and coverage can fall below "
+                             f"the promised level.")
         for seed in range(n_splits):
             cal, test = stratified_half_split(codes, seed)
             for mond in (False, True):
@@ -155,8 +156,8 @@ def audit(probs, y, groups, alpha: float = 0.2, n_splits: int = 20, score: str =
              .reset_index())
     res["small"] = res["n"] < min_group_n
     if (res["automation"] == 0).all():
-        notes.append("No response was ever scored automatically (no single-score sets): the cost of "
-                     "group-conditional calibration shows up in set size, not automation.")
+        notes.append("No prediction set held a single score, so nothing was scored automatically. "
+                     "The cost of group-conditional calibration shows in set size, not automation.")
     for n in notes:
         warnings.warn(n, stacklevel=2)
     return AuditReport(results=res, alpha=alpha, n_splits=n_splits, score=score, notes=notes)

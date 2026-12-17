@@ -1,5 +1,4 @@
-"""coverage-audit: who gets the conformal guarantee when an automated scoring
-engine routes uncertain responses to human raters?"""
+"""coverage-audit: group coverage of conformal routing in automated scoring."""
 from .audit import AuditReport, audit
 from .core import (conformal_quantile, conformal_sets, min_calibration_n,
                    nonconformity, prediction_sets, stratified_half_split)

@@ -1,9 +1,9 @@
 """Split conformal prediction sets, pooled or group-conditional (Mondrian).
 
-These functions reproduce, line for line, the computations behind
-Xiao, Xue and Cheng, "Enhancing Routing Fairness in Hybrid Scoring With
-Group-Conditional Coverage" (EdArXiv doi:10.35542/osf.io/25nwj_v1). The
-reproduction test in tests/ checks that they give the paper's numbers.
+These functions give the same results as the code behind Xiao, Xue and
+Cheng, "Enhancing Routing Fairness in Hybrid Scoring With
+Group-Conditional Coverage" (EdArXiv doi:10.35542/osf.io/25nwj_v1);
+tests/test_reproduce_paper.py checks this.
 """
 from __future__ import annotations
 
