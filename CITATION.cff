@@ -7,6 +7,7 @@ authors:
     given-names: Xingyao
     orcid: "https://orcid.org/0000-0001-8430-0438"
 version: 0.1.1
+doi: 10.5281/zenodo.25341986
 date-released: 2026-12-18
 license: MIT
 repository-code: "https://github.com/DoriaXiao/coverage-audit"

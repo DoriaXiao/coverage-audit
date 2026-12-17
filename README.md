@@ -1,5 +1,8 @@
 # coverage-audit
 
+[![PyPI](https://img.shields.io/pypi/v/coverage-audit)](https://pypi.org/project/coverage-audit/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25341986.svg)](https://doi.org/10.5281/zenodo.25341986)
+
 In hybrid scoring, an automated engine scores the responses it is sure about and
 sends the rest to human raters. If the routing rule is built with split conformal
 prediction, it promises a coverage level: for example, the true score is in the
@@ -90,6 +93,16 @@ set `COVERAGE_PAPER_ROOT` to their folder. Run all tests with
 `python -m unittest discover -s tests`.
 
 ## Citation
+
+To cite the software:
+
+Xiao, X. (2026). *coverage-audit: Group coverage of conformal routing in automated
+scoring* [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25341986
+
+The DOI above always resolves to the latest version. Each release also has its own
+DOI, listed on the Zenodo page.
+
+To cite the method:
 
 Xiao, X., Xue, M., & Cheng, Y. (2026). *Enhancing routing fairness in hybrid
 scoring with group-conditional coverage.* EdArXiv.
