@@ -18,6 +18,7 @@ class AuditReport:
     n_splits: int
     score: str
     notes: list = field(default_factory=list)
+    min_group_n: int = 100
 
     @property
     def nominal(self) -> float:
@@ -65,6 +66,11 @@ class AuditReport:
         lines += ["Automation = share of test responses whose prediction set holds one score "
                   "(scored automatically); the rest are routed to a human rater.", ""]
         return "\n".join(lines)
+
+    def plot(self, grouping=None, **kw):
+        """Coverage per group, pooled versus group-conditional (needs matplotlib)."""
+        from .plot import plot_coverage
+        return plot_coverage(self, grouping=grouping, **kw)
 
     def save(self, path: str) -> None:
         """Write the report as Markdown (.md) or the long results as CSV (.csv)."""
@@ -160,4 +166,5 @@ def audit(probs, y, groups, alpha: float = 0.2, n_splits: int = 20, score: str =
                      "The cost of group-conditional calibration shows in set size, not automation.")
     for n in notes:
         warnings.warn(n, stacklevel=2)
-    return AuditReport(results=res, alpha=alpha, n_splits=n_splits, score=score, notes=notes)
+    return AuditReport(results=res, alpha=alpha, n_splits=n_splits, score=score, notes=notes,
+                       min_group_n=min_group_n)

@@ -12,6 +12,9 @@ authors = [{name = "Xingyao Xiao"}]
 requires-python = ">=3.9"
 dependencies = ["numpy>=1.22", "pandas>=1.4"]
 
+[project.optional-dependencies]
+plot = ["matplotlib>=3.5"]
+
 [project.scripts]
 coverage-audit = "coverage_audit.cli:main"
 

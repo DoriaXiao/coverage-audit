@@ -114,5 +114,20 @@ class TestAuditInputs(unittest.TestCase):
         self.assertIn("Promised coverage 80%", md)
 
 
+class TestPlot(unittest.TestCase):
+    def test_plot_runs(self):
+        try:
+            import matplotlib
+            matplotlib.use("Agg")
+        except ImportError:
+            self.skipTest("matplotlib not installed")
+        p, y, g = synthetic(600)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            rep = audit(p, y, pd.DataFrame({"grp": g}), n_splits=3)
+        ax = rep.plot(title="t")
+        self.assertEqual(len(ax.get_yticklabels()), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

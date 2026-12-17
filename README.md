@@ -16,6 +16,13 @@ these probabilities will do: a fine-tuned classifier, the score-token probabilit
 of a local language model, or log-probabilities from an API. The package does not
 score responses itself.
 
+![Coverage by grade under pooled and group-conditional calibration](docs/coverage_by_group.png)
+
+The figure comes from simulated data (`examples/make_readme_figure.py`). The
+simulated engine is equally accurate in every grade but more confident in some.
+With one threshold, Grade 6 gets 71% coverage and Grade 11 gets 86%. With one
+threshold per grade, every grade is close to 80%.
+
 ## Install
 
 The package is not on PyPI yet. Install it from a clone:
@@ -24,7 +31,8 @@ The package is not on PyPI yet. Install it from a clone:
 pip install -e .
 ```
 
-It needs Python 3.9 or later, NumPy and pandas.
+It needs Python 3.9 or later, NumPy and pandas. The figure also needs
+matplotlib: `pip install -e ".[plot]"`.
 
 ## Use
 
@@ -44,6 +52,7 @@ print(report.to_markdown())
 report.table()          # pooled and group-conditional results for each group
 report.worst_gaps()     # range of pooled coverage across groups
 report.save("audit.md")
+report.plot("ell_status").figure.savefig("ell.png")   # needs matplotlib
 ```
 
 From the command line:
